@@ -425,6 +425,7 @@ public class ODDManager extends JPanel{
 
 		ODMEEditor.saveFunc(false);
 		ODMEEditor.updateState();
+
 		JtreeToGraphConvert.convertTreeToXML();
 		String xmlContent=XmlUtils.readFile(
 				EditorContext.getInstance().getFileLocation(),
@@ -474,8 +475,12 @@ public class ODDManager extends JPanel{
 		// javax.swing.JOptionPane.showMessageDialog(null,ODDManager.getODDsPath());
 		ODMEEditor.saveFunc(false);
 		ODMEEditor.updateState();
-		JtreeToGraphConvert.convertTreeToXML();
-		String yamlContent=currentXsdToYaml();
+
+		List<String[]> updatedValues = getUpdatedValues();
+		String yamlContent = xsdToYamlConverter.convert(updatedValues);
+
+//		JtreeToGraphConvert.convertTreeToXML();
+//		String yamlContent=currentXsdToYaml();
 		ODMEEditor.chooseAndSaveFile(yamlContent,EditorContext.getInstance().getProjName()+".yaml", null); // uncomment for production
 	}
 
@@ -514,5 +519,27 @@ public class ODDManager extends JPanel{
 			e.printStackTrace();
 		}
 	}
+
+	private List<String[]> getUpdatedValues () {
+		EditableDataModel model = (EditableDataModel) jt.getModel();
+		int rowCount = model.getRowCount();
+		List<String[]> values = new ArrayList<>();
+
+		for (int i = 0; i < rowCount; i++) {
+			String[] row = new String[6];
+
+			for (int j = 0; j < 6; j++) {
+				Object value = model.getValueAt(i, j);
+				if (value != null) {
+					row[j] = value.toString();
+				} else {
+					row[j] = "";
+				}
+			}
+			values.add(row);
+		}
+		return values;
+	}
+
 
 }

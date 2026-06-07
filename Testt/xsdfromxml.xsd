@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+ xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" 
+ elementFormDefault="qualified" vc:minVersion="1.1" >
+
+<xs:element name="Thing">
+<xs:complexType>
+<xs:attribute name="v1" type="int" default="3">
+<xs:simpleType>
+<xs:restriction base="xs:int">
+<xs:type  value="int"/>
+<xs:minInclusive  value="0"/>
+<xs:maxInclusive value="10"/>
+</xs:restriction>
+</xs:simpleType>
+</xs:attribute>
+<xs:attribute name="v2" type="int" default="6">
+<xs:simpleType>
+<xs:restriction base="xs:int">
+<xs:type  value="int"/>
+<xs:minInclusive  value="0"/>
+<xs:maxInclusive value="15"/>
+</xs:restriction>
+</xs:simpleType>
+</xs:attribute>
+<xs:attribute name="v3" type="int" default="12">
+<xs:simpleType>
+<xs:restriction base="xs:int">
+<xs:type  value="int"/>
+<xs:minInclusive  value="0"/>
+<xs:maxInclusive value="20"/>
+</xs:restriction>
+</xs:simpleType>
+</xs:attribute>
+<xs:attribute name="name" use="optional"/> 
+</xs:complexType>
+</xs:element>
+</xs:schema>
